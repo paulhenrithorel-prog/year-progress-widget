@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Year Progress&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-black"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel" data-type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function YearProgressWidget() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [progress, setProgress] = useState({ percentage: 0, dayOfYear: 0, totalDays: 0 });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [color, setColor] = useState('#ffffff');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [font, setFont] = useState('sans-serif');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const colors = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'White', value: '#ffffff' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Blue', value: '#60a5fa' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Purple', value: '#a78bfa' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Pink', value: '#f472b6' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Green', value: '#34d399' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Orange', value: '#fb923c' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Red', value: '#f87171' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fonts = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Sans', value: 'sans-serif' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Serif', value: 'serif' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: 'Mono', value: 'mono' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const calculateProgress = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const start = new Date(now.getFullYear(), 0, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const end = new Date(now.getFullYear(), 11, 31);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const percentage = ((dayOfYear / totalDays) * 100).toFixed(1);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setProgress({ percentage, dayOfYear, totalDays });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>calculateProgress();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const interval = setInterval(calculateProgress, 60000);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return () =&gt; clearInterval(interval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, []);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const circumference = 2 * Math.PI * 90;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const strokeDashoffset = circumference - (progress.percentage / 100) * circumference;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fontFamilyClass = `font-${font}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center justify-center min-h-screen bg-black p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="fixed top-6 left-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="bg-zinc-900 rounded-2xl p-4 border border-zinc-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-xs text-gray-400 uppercase tracking-wider"&gt;Color&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{colors.map((c) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>key={c.value}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>onClick={() =&gt; setColor(c.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>className={`w-8 h-8 rounded-full transition-all ${</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>color === c.value ? 'ring-2 ring-offset-2 ring-offset-black scale-110' : 'opacity-50 hover:opacity-100'</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}`}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>style={{ backgroundColor: c.value, ringColor: c.value }}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>title={c.name}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="bg-zinc-900 rounded-2xl p-4 border border-zinc-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span className="text-xs text-gray-400 uppercase tracking-wider"&gt;Font&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{fonts.map((f) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>key={f.value}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>onClick={() =&gt; setFont(f.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-all ${</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>font === f.value</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>? 'bg-zinc-800 text-white'</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>: 'text-gray-500 hover:text-gray-300 hover:bg-zinc-800/50'</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}`}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{f.name}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="w-80 h-80 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg className="w-80 h-80 transform -rotate-90"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;circle</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>cx="160"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>cy="160"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>r="90"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>stroke="#1a1a1a"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>strokeWidth="2"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>fill="none"</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;circle</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>cx="160"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>cy="160"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>r="90"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>stroke={color}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>strokeWidth="2"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>fill="none"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>strokeDasharray={circumference}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>strokeDashoffset={strokeDashoffset}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>strokeLinecap="round"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className="transition-all duration-1000"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>style={{ opacity: 0.9 }}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/svg&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="absolute inset-0 flex flex-col items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="flex items-baseline"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className={`text-7xl font-extralight tracking-tighter transition-all ${fontFamilyClass}`} style={{ color }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>{progress.percentage}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className={`text-3xl font-extralight text-gray-500 ml-1 ${fontFamilyClass}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>%</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className={`text-sm text-gray-500 tracking-widest uppercase font-light mt-1 ${fontFamilyClass}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{new Date().getFullYear()}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className={`mt-6 text-xs text-gray-600 ${fontFamilyClass}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{progress.dayOfYear} / {progress.totalDays}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>ReactDOM.render(&lt;YearProgressWidget /&gt;, document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
